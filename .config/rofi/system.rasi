@@ -1,0 +1,16 @@
+/* Theme of the application search (rofi -show drun, tap Super):
+ * rounded command palette, same shapes and palette as the other rofi menus.
+ * Colors come from the current light / dark theme (colors.rasi, see ~/bin/theme). */
+@import "colors.rasi"
+
+* {
+    bg-col:       @bg;
+    bg-col-light: @pill;
+    border-col:   @border;
+    selected-col: @selection;
+    blue:         @accent;
+    fg-col:       @fg;
+    fg-col2:      @accent;
+    grey:         @fg-dim;
+    width:        760;
+}

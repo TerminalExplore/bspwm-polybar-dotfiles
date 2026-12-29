@@ -1,0 +1,22 @@
+{
+  "name": "light",
+  "bg": "#f4f4f4",
+  "surface": "#e4e4e4",
+  "border": "#d2d2d2",
+  "selection": "#dadada",
+  "fg": "#1c1c1c",
+  "fg_dim": "#6a6a6a",
+  "fg_faint": "#ababab",
+  "accent": "#000000",
+  "urgent": "#c0392b",
+  "ok": "#3f7139",
+  "warn": "#856001",
+  "critical": "#c0392b",
+  "info": "#3d6890",
+  "window_border_active": "#6a6a6a",
+  "window_border_normal": "#e8e8e8",
+  "gtk_theme": "Adwaita",
+  "color_scheme": "default",
+  "terminal": ["#f4f4f4", "#c0392b", "#4a4a4a", "#3a3a3a", "#5a5a5a", "#444444", "#505050", "#1c1c1c",
+               "#ababab", "#d9534f", "#2e2e2e", "#262626", "#3f3f3f", "#303030", "#383838", "#000000"]
+}

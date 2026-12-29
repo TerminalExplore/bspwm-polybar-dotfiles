@@ -12,11 +12,21 @@
 │   ├── dunstrc                     уведомления (dunst)
 │   ├── obs-chatterino-layout.json  раскладка OBS + Chatterino на втором мониторе
 │   └── picom_configurations/       конфиги picom: обычный, для батареи, анимации
-└── polybar/
-    ├── config.ini                  бары [bar/top] и [bar/top_external]
-    ├── modules.ini                 модули: bspwm, погода, плеер, батареи, трей, громкость, яркость, раскладка, powermenu
-    ├── colors.ini                  палитра (подхватывается из темы)
-    └── launch.sh                   запуск баров с автоопределением мониторов/батареи/подсветки
+├── polybar/
+│   ├── config.ini                  бары [bar/top] и [bar/top_external]
+│   ├── modules.ini                 модули: bspwm, погода, плеер, батареи, трей, громкость, яркость, раскладка, powermenu
+│   ├── colors.ini                  палитра (подхватывается из темы)
+│   └── launch.sh                   запуск баров с автоопределением мониторов/батареи/подсветки
+├── sxhkd/
+│   └── sxhkdrc                     горячие клавиши (Super+Enter, Super+1..0, Super+H/J/K/L и т.д.)
+├── rofi/
+│   ├── config.rasi                 лаунчер приложений
+│   ├── menu.rasi, system.rasi      меню/системные диалоги
+│   └── colors.rasi, catppuccin.rasi палитры
+└── theme/
+    ├── current.sh, current.json    текущая тема (light/dark)
+    ├── theme.conf                  настройки
+    └── palettes/{light,dark}.json  палитры
 ```
 
 Все файлы — «как есть» из повседневной работы, с комментариями на русском.
@@ -40,7 +50,7 @@
 
 `alttabd`, `battery-alert`, `battery-watch`, `brightness`, `btmenu`, `bt-watch`, `cursor_tracker.sh`, `desktop-edit`, `desktop-switch`, `fnrow-watch`, `idle-screen-off`, `kbd-grab-guard`, `keyboard-setup`, `launcher`, `minimize`, `minimized-watch`, `minimize-watch`, `monitor-setup`, `monitor-watch`, `mouse-battery`, `nightlight`, `obs-chatterino-layout`, `player-watch`, `powermenu`, `power-mode`, `quickpanel`, `random_wallpaper`, `settings`, `super-tap`, `swipe-desktops`, `theme`, `touchpad-setup`, `trayd`, `tray-menu`, `tray-more-click`, `tray-space`, `volume-cap`, `weather-watch`, `wifimenu`.
 
-Без них часть модулей бара и строк автостарта в `bspwmrc` не заработает: после копирования конфигов либо добавьте свои реализации с теми же именами, либо закомментируйте/удалите соответствующие блоки в `bspwmrc`, `modules.ini` и `launch.sh`. Клавиатурные сокращения живут в `~/.config/sxhkd/sxhkdrc` (в репозиторий не входит).
+Без них часть модулей бара и строк автостарта в `bspwmrc` не заработает: после копирования конфигов либо добавьте свои реализации с теми же именами, либо закомментируйте/удалите соответствующие блоки в `bspwmrc`, `modules.ini` и `launch.sh`. Горячие клавиши — в `.config/sxhkd/sxhkdrc` (входит в репозиторий; часть биндов тоже вызывает скрипты из `bin/`).
 
 ## Установка
 
@@ -62,4 +72,4 @@ cp -a bspwm-polybar-dotfiles/.config/. ~/.config/
 
 ## Лицензия
 
-Не указана (all rights reserved). Если нужно — можно добавить MIT.
+MIT — см. [LICENSE](LICENSE).

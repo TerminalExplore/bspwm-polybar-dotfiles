@@ -1,0 +1,223 @@
+
+
+# reloads sxhkd configuration:
+super + Escape + r
+    pkill -USR1 -x sxhkd; notify-send 'sxhkd' 'Reloaded config' -t 1500
+	
+# Launch Terminal
+super + Return
+    kitty
+
+# Bluetooth menu
+super + b
+    bash $HOME/bin/btmenu
+
+# Move focused window to the other monitor (and follow it)
+super + shift + m
+    m=$(bspc query -M --names | grep -vxE "parking|$(bspc query -M -m focused --names)" | head -n1); [ -n "$m" ] && bspc node -m "$m" --follow
+
+# Minimize the focused window (remembers the order)
+super + n
+    python3 $HOME/bin/minimize hide
+
+# Restore the last minimized window
+super + shift + n
+    python3 $HOME/bin/minimize restore
+
+# List of minimized windows
+super + ctrl + n
+    python3 $HOME/bin/minimize list
+
+# Switch light / dark theme
+super + shift + t
+    python3 $HOME/bin/theme toggle
+
+# Hide or Unhide Polybar
+super + p
+	sh $HOME/bin/toggle-polybar
+
+# Set random wallpaper
+super + w
+	sh $HOME/bin/random_wallpaper
+
+# Laptop settings: screen, monitors, power, sound, input, connectivity
+super + comma
+	python3 $HOME/bin/settings
+
+# Change language
+Alt_L + shift
+	sh $HOME/bin/change_language.sh
+
+Shift_L + alt
+	sh $HOME/bin/change_language.sh
+    
+# Show the desktop: minimize all windows of this desktop, again to bring them back
+# (application search opens on a short tap of Super, see ~/bin/super-tap)
+super + d
+    python3 $HOME/bin/minimize desktop
+
+# Second monitor: position and resolution
+super + shift + p
+    python3 $HOME/bin/monitor-setup
+
+# Power menu
+super + x
+    bash $HOME/bin/powermenu
+
+# Launch Applications
+super + shift + {f,n,p,t,c,v,i,x,q,k,l,e,s}
+	{firefox, \
+	thunar, \
+	pavucontrol, \
+	Telegram, \
+	setxkbmap -layout us; sh $HOME/bin/calculator, \
+	virtualbox, \
+	firefox --private-window, \
+	sh $HOME/bin/xcolor-pick, \
+	sh $HOME/bin/bible, \
+	kitty -- calcurse, \
+	bash $HOME/bin/screen-lock, \
+	setxkbmap -layout us; rofi -modi emoji -m -1 -show emoji, \
+	setxkbmap -layout us; kitty -- sh $HOME/bin/timer}
+     
+# Volume controls (the script needs bash)
+XF86Audio{RaiseVolume,LowerVolume,Mute}
+    bash $HOME/bin/volume{ --up, --down, --toggle}
+
+# Media keys: the playing player (browser, Spotify ...), see ~/bin/media
+XF86Audio{Play,Pause,Next,Prev,Stop}
+    python3 $HOME/bin/media {play-pause,play-pause,next,previous,stop}
+
+# Touchpad key: touchpad on/off
+XF86Touchpad{Toggle,On,Off}
+    bash $HOME/bin/touchpad-toggle
+
+# Lock key
+XF86ScreenSaver
+    bash $HOME/bin/screen-lock
+
+# Brightness controls
+XF86MonBrightness{Up,Down}
+    sh $HOME/bin/brightness{ --up, --down}
+
+# Clipboard manager
+super + v
+    sh $HOME/bin/clipboard-menu
+
+# screenshot (no Qt scaling: with Xft.dpi 100 it shifts the overlay on two monitors)
+Print
+    env QT_ENABLE_HIGHDPI_SCALING=0 flameshot gui
+
+#
+#
+# BSPWM HOTKEYS
+#
+#
+
+# quit/restart bspwm
+ctrl + shift + {q,r}
+    bspc {quit,wm -r}
+
+# close and kill
+super + c
+    bspc node -c
+
+# alternate between the tiled and monocle layout
+super + space
+	bspc node -t "~"{floating,tiled}
+
+
+#
+# state/flags
+#
+
+# set the window state
+super + {t,ctrl + t,f}
+	bspc node -t {tiled,pseudo_tiled,fullscreen}
+	
+
+# Window switcher: hold Alt, Tab / Shift+Tab to pick, release Alt to switch
+alt + {_,shift + }Tab
+    kill -{USR1,USR2} "$(cat "$XDG_RUNTIME_DIR/alttabd.pid" 2>/dev/null)" 2>/dev/null || python3 $HOME/bin/alttab {_,--reverse}
+ 
+#
+# focus/swap
+#
+
+
+# focus the last node/desktop
+# (minimized windows carry the marked flag and stay where they are)
+super + grave
+	bspc node -f last.!marked
+
+super + Tab
+	bash $HOME/bin/desktop-switch last
+
+# go to a desktop by its name (with the slide animation, see ~/bin/desktop-switch); not by index:
+# the second monitor has its own desktops 101 102 103 (see ~/.config/bspwm/dual_monitors.sh)
+super + {1-9,0}
+	bash $HOME/bin/desktop-jump {1-9,10}
+
+# send the focused window to a desktop of the monitor under the cursor (the second monitor has
+# its own desktops 101 102 103 shown as 1 2 3, see ~/bin/desktop-target)
+super + shift + {1-9,0}
+	bash $HOME/bin/desktop-send {1-9,10}
+
+#
+# preselect
+#
+
+# preselect the ratio
+super + ctrl + {1-9}
+	bspc node -o 0.{1-9}
+
+# cancel the preselection for the focused node
+super + ctrl + space
+	bspc node -p cancel
+
+# cancel the preselection for the focused desktop
+super + ctrl + shift + space
+	bspc query -N -d | xargs -I id -n 1 bspc node id -p cancel
+
+#
+# move/resize
+#
+
+# Expanding windows
+super + control {h,j,k,l}
+    bspc node -z {left -20 0,right 20 0,top 0 -20,bottom 0 20} 
+
+# Focus / swap with the window in a direction. Super+L is the lock key of this laptop (below),
+# so the arrows do the same and Super+Alt+L still swaps to the right
+super + {_,alt + }{h,j,k}
+    bspc node -{f,s} {west,south,north}
+
+super + alt + l
+    bspc node -s east
+
+super + {_,alt + }{Left,Down,Up,Right}
+    bspc node -{f,s} {west,south,north,east}
+
+# The laptop's lock key sends Super+L (like in Windows / GNOME)
+super + l
+    bash $HOME/bin/screen-lock
+
+# The laptop's search key sends Super+S
+super + s
+    $HOME/bin/launcher
+
+# set the node flags
+super + ctrl + {m,x,y,z}
+	bspc node -g {marked,locked,sticky,private}
+
+# swap the current node and the biggest window
+super + g
+	bspc node -s biggest.window
+
+
+
+XF86PowerOff
+    sleep 0.5 && xset dpms force off
+
+XF86PowerOff
+    ~/.local/bin/screen-off-ports.sh
