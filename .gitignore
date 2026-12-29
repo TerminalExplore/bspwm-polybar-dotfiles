@@ -1,0 +1,11 @@
+*.before*
+*.bak
+*.bak-*
+*.backup*
+*.orig
+*.rej
+*.swp
+*~
+__pycache__/
+*.pyc
+.DS_Store
